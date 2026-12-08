@@ -1,3 +1,4 @@
+print("DEBUT DU FICHIER")
 def total(ventes):
     somme = 0
     for x in ventes:
@@ -53,3 +54,27 @@ print(montant_commande(prix, ["biere", "biere", "soda"]))   # 2500
 print(montant_commande(prix, ["biere", "biere", "soda"]))   # 2500
 print(montant_commande(prix, ["biere", "whisky"]))          # dépend de ton choix
 print(montant_commande(prix, []))                           # 0
+
+print("==================================================================")
+
+def compter(commande):
+    nombre = {}
+    for boisson in commande:
+        nombre[boisson] = 0
+    for boisson in commande:
+        if boisson in nombre:
+            nombre[boisson] = nombre[boisson] + 1
+    return nombre
+print(compter(["biere", "soda", "biere", "eau", "biere"]))
+# {'biere': 3, 'soda': 1, 'eau': 1}
+print("==================================================================")
+
+def clients_uniques(passages):
+    diff = set()
+    nombre = 0
+    for client in passages:
+        if client not in diff:
+            diff.add(client)
+    return len(diff)
+print(clients_uniques(["Ali", "Fatime", "Ali", "Moussa", "Fatime"]))   # 3
+
